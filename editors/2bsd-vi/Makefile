@@ -12,8 +12,8 @@ WWW=		https://github.com/n-t-roff/heirloom-ex-vi/
 LICENSE=	BSD4CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BROKEN_aarch64=	ld: error: undefined symbol: sbrk
 
+USES=		ncurses sbrk:lib tar:bzip2
 USE_GITHUB=	yes
 GH_ACCOUNT=	n-t-roff
 GH_PROJECT=	heirloom-ex-vi

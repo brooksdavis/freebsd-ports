@@ -12,7 +12,7 @@ WWW=		http://sam.zoy.org/projects/elk/
 LIB_DEPENDS=	libgdbm.so:databases/gdbm \
 		libXaw.so:x11-toolkits/libXaw
 
-USES=		libtool localbase:ldflags motif tar:bzip2 xorg
+USES=		libtool localbase:ldflags motif sbrk:lib tar:bzip2 xorg
 USE_CXXSTD=	c++14
 USE_LDCONFIG=	yes
 USE_XORG=	ice sm x11 xext xmu xt

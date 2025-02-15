@@ -12,7 +12,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	libharfbuzz.so:print/harfbuzz
 
-USES=		gmake gnome iconv localbase:ldflags pkgconfig tar:xz
+USES=		gmake gnome iconv localbase:ldflags pkgconfig sbrk:lib tar:xz
 USE_GNOME=	glib20 libxml2
 
 HAS_CONFIGURE=	yes
