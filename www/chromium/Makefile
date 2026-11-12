@@ -305,6 +305,12 @@ GN_ARGS+=	enable_rust=true \
 # go
 MAKE_ENV+=	GOCACHE=${WRKDIR}/go-cache
 
+UNIX_PROCESS_INC_FILES= \
+	third_party/dawn/third_party/directx-shader-compiler/src/lib/Support/Unix/Process.inc \
+	third_party/swiftshader/third_party/llvm-16.0/llvm/lib/Support/Unix/Process.inc \
+	third_party/swiftshader/third_party/llvm-subzero/lib/Support/Unix/Process.inc \
+	third_party/swiftshader/third_party/llvm-10.0/llvm/lib/Support/Unix/Process.inc
+
 pre-everything::
 	@${ECHO_MSG}
 	@${ECHO_MSG} "To build ${PORTNAME}, you should have at least:"
@@ -312,6 +318,10 @@ pre-everything::
 	@${ECHO_MSG} "- ${WANTSPACE} of free disk space"
 	@${ECHO_MSG} "- 1.5 million free inodes"
 	@${ECHO_MSG}
+
+post-extract:
+	${REINPLACE_CMD} -e 's/defined(HAVE_MALLCTL)/1/' -e 's/defined(HAVE_SBRK)/0/' \
+		${UNIX_PROCESS_INC_FILES:S|^|${WRKSRC}/|}
 
 post-patch:
 	patch -d ${WRKSRC}/typescript/tsc/internal/bundled/libs -Ep2 < \
