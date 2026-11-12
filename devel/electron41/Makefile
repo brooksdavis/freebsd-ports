@@ -319,6 +319,12 @@ TEST_ENV+=	${MAKE_ENV} \
 
 GO_ARCH=	${ARCH:S/aarch64/arm64/:S/amd64/x64/}
 
+UNIX_PROCESS_INC_FILES= \
+	third_party/dawn/third_party/dxc/lib/Support/Unix/Process.inc \
+	third_party/swiftshader/third_party/llvm-16.0/llvm/lib/Support/Unix/Process.inc \
+	third_party/swiftshader/third_party/llvm-subzero/lib/Support/Unix/Process.inc \
+	third_party/swiftshader/third_party/llvm-10.0/llvm/lib/Support/Unix/Process.inc
+
 pre-everything::
 	@${ECHO_MSG}
 	@${ECHO_MSG} "To build electron, you should have around 2GB of memory"
@@ -356,6 +362,9 @@ post-extract:
 	${MV} ${WRKDIR}/${GH_PROJECT_rollup}-${ROLLUP_VER} \
 		${WRKSRC}/rollup
 	${MV} ${WRKDIR}/package ${WRKSRC}/esbuild
+	${REINPLACE_CMD} -e 's/defined(HAVE_MALLCTL)/1/' -e 's/defined(HAVE_SBRK)/0/' \
+		${UNIX_PROCESS_INC_FILES:S|^|${WRKSRC}/|}
+
 
 pre-patch:
 	${SH} ${FILESDIR}/apply-electron-patches.sh ${WRKSRC}
