@@ -13,7 +13,7 @@ ONLY_FOR_ARCHS=	amd64 i386
 
 BUILD_DEPENDS=	as:devel/binutils
 
-USES=		gmake sbrk:lib
+USES=		gmake localbase:ldflags sbrk:lib
 CFLAGS+=	-DUSE_LOCKS=1 -DUSE_RECURSIVE_LOCKS=1 -DUSE_SPIN_LOCKS=0 \
 		-DMMAP_CLEARS=0
 
