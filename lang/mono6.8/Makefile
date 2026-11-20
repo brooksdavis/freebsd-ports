@@ -27,7 +27,7 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pillow>=0:graphics/py-pillow@${PY_FLAVOR} \
 CONFLICTS_INSTALL=	certmgr coin-or-disco disco mono mono[0-9]*
 
 USES=	autoreconf:2.69 bison compiler:c11 cpe gmake iconv libtool localbase \
-	pathfix perl5 python shebangfix tar:xz
+	localbase:ldflags pathfix perl5 python sbrk:lib shebangfix tar:xz
 USE_PERL5=	build
 
 GNU_CONFIGURE=	yes

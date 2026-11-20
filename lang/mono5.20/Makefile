@@ -41,7 +41,7 @@ NLS_USES=	gettext
 X11_USES=	display:test
 
 USES=	autoreconf bison compiler:c11 cpe elfctl gmake iconv libtool \
-	pathfix perl5 python shebangfix tar:bzip2
+	localbase:ldflags pathfix perl5 python sbrk:lib shebangfix tar:bzip2
 USE_PERL5=	build
 GNU_CONFIGURE=	yes
 GNU_CONFIGURE_MANPREFIX=${PREFIX}/share
