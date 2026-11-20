@@ -15,7 +15,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 ONLY_FOR_ARCHS=		amd64 i386 powerpc powerpc64 powerpc64le
 ONLY_FOR_ARCHS_REASON=	has low-level code unavailable for ${ARCH}
 
-USES=		cpe shebangfix
+USES=		cpe localbase:ldflags sbrk:lib shebangfix
 CPE_VENDOR=	${PORTNAME}_project
 SHEBANG_FILES=	troff/tmac/sendcover \
 		troff/font/devutf/mkMAP
