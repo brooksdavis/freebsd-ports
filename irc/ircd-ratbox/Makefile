@@ -12,7 +12,7 @@ LICENSE=	GPLv2
 
 CONFLICTS=	ircd-hybrid ircd-ratbox-devel
 
-USES=		cpe libtool sqlite tar:bzip2
+USES=		cpe libtool localbase:ldflags sbrk:lib sqlite tar:bzip2
 CPE_VENDOR=	ratbox
 USE_RC_SUBR=	ircd-ratbox
 USE_LDCONFIG=	${PREFIX}/lib/ircd-ratbox
