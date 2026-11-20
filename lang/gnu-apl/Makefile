@@ -14,7 +14,7 @@ LICENSE=	GPLv3+
 # XXX: should be optional, but no way to disable in the configure script
 LIB_DEPENDS=	libfftw3.so:math/fftw3
 
-USES=		compiler:c++11-lang gmake libtool localbase sbrk
+USES=		compiler:c++11-lang gmake libtool localbase:ldflags sbrk:lib
 GNU_CONFIGURE=	yes
 GNU_CONFIGURE_MANPREFIX=	${PREFIX}/share
 CONFIGURE_ENV=	CXX_WERROR=no
