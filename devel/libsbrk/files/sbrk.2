@@ -25,7 +25,7 @@
 .\" OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
 .\" SUCH DAMAGE.
 .\"
-.Dd February 14, 2025
+.Dd November 25, 2026
 .Dt SBRK 2
 .Os
 .Sh NAME
@@ -46,7 +46,7 @@ advent of modern virtual memory management.
 It is deprecated and no longer declared or directly linkable in the
 .Lb libc
 as of
-.Fx 15.0 .
+.Fx 16.0 .
 The
 .Xr mmap 2
 interface should be used to allocate pages instead.
@@ -145,11 +145,6 @@ to support the expansion of the data segment.
 .Fx 11.0
 introduced the arm64 and riscv architectures which did not support
 .Fn sbrk .
-As of
-.Fx 15.0
-.Fn sbrk
-are available for all architectures and are provided for backwards
-compatibility only.
 .Sh BUGS
 Mixing
 .Fn sbrk

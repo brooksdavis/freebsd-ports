@@ -10,8 +10,11 @@ WWW=		# none
 
 LICENSE=	BSD2CLAUSE
 
-IGNORE_FreeBSD_13=	${IGNORE_FreeBSD_14}
-IGNORE_FreeBSD_14=	use sbrk directly from libc
+IGNORE_FreeBSD_13=	${IGNORE_FreeBSD_15}
+IGNORE_FreeBSD_14=	${IGNORE_FreeBSD_15}
+IGNORE_FreeBSD_15=	use sbrk directly from libc
+ONLY_FOR_ARCHS=		amd64 arm i386 powerpc
+ONLY_FOR_ARCHS_REASON=	sbrk has never been supported on ${ARCH}
 
 USES=	uidfix
 USE_LDCONFIG=	yes
