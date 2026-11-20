@@ -7,11 +7,9 @@ MASTER_SITES=	LOCAL/cy
 MAINTAINER=	cy@FreeBSD.org
 COMMENT=	The traditional 4.4BSD /bin/csh C-shell
 
-BROKEN_aarch64=	ld: error: undefined symbol: sbrk
-
 EXTRACT_DEPENDS=	rcs:devel/rcs57
 
-USES=		tar:bzip2
+USES=		localbase:ldflags sbrk:lib tar:bzip2
 LDFLAGS=	-Wl,--allow-multiple-definition
 NO_WRKSUBDIR=	yes
 PORTDOCS=	paper.ascii.gz
