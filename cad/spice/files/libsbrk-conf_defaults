@@ -1,0 +1,11 @@
+--- conf/defaults.orig	2023-12-06 16:54:15.921625000 +0000
++++ conf/defaults	2026-11-20 17:21:25.674392000 +0000
+@@ -218,7 +218,7 @@
+ #	which is not available with all versions of X11.  If you do not have
+ #	it, then you do not need it (delete the following reference to it).
+ 
+-LIBX		= -L$(X_DIR)/lib -lXaw -lXt -lXext -lXmu -lX11
++LIBX		= -L$(X_DIR)/lib -lXaw -lXt -lXext -lXmu -lX11 -lsbrk
+ 
+ 
+ 

@@ -1,6 +1,6 @@
 PORTNAME=	spice
 PORTVERSION=	3f5.2
-PORTREVISION=	15
+PORTREVISION=	16
 CATEGORIES=	cad
 MASTER_SITES=	https://ptolemy.berkeley.edu/projects/embedded/pubs/downloads/spice/:srcs \
 		http://home.hiroshima-u.ac.jp/usdl/HiSIM2/:hisim2 \
@@ -35,7 +35,7 @@ PORTEXAMPLES=	bjtnoise.cir bsim1tst.cir bsim2tst.cir diffpair.cir \
 		process.pro pz2.cir pzt.cir rc.cir rca3040.cir resnoise.cir \
 		rtlinv.cir schmitt.cir simplepz.cir
 
-USES=		sbrk
+USES=		sbrk:lib
 
 OPTIONS_DEFINE=	DOCS EXAMPLES X11 DEV_BSIM3 DEV_BSIM4 DEV_HISIM2
 OPTIONS_DEFAULT=X11
@@ -84,6 +84,12 @@ LICENSE_FILE_${DEV_${D}_LICENSE}=	${DEV_${D}_LICENSE_FILE}
 .endfor
 LICENSE:=	${LICENSE:O:u}
 
+.include <bsd.port.pre.mk>
+
+.if ${LDFLAGS:M-lsbrk}
+EXTRA_PATCHES=	${PATCHDIR}/libsbrk-conf_defaults
+.endif
+
 post-extract:
 	@${DO_NADA}
 post-extract-DEV_BSIM3-on:
@@ -121,4 +127,4 @@ post-install-EXAMPLES-on:
 	cd ${WRKSRC}/examples && \
 	    ${INSTALL_DATA} ${PORTEXAMPLES} ${STAGEDIR}${EXAMPLESDIR}
 
-.include <bsd.port.mk>
+.include <bsd.port.post.mk>
