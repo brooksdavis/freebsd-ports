@@ -14,7 +14,7 @@ LICENSE_FILE?=	${WRKSRC}/NOTICE
 .endif
 LICENSE_DISTFILES_GPLv2+ =	${DISTNAME}${EXTRACT_SUFX}
 
-USES=		compiler:c11 cpe gmake makeinfo pkgconfig tar:xz
+USES=		compiler:c11 cpe gmake makeinfo pkgconfig sbrk:broken tar:xz
 CPE_VENDOR=	e2fsprogs_project
 USE_CSTD=	gnu11
 # this seems a bit redundant to the --rpath below, but
@@ -25,6 +25,7 @@ USE_LDCONFIG=	${PREFIX}/lib/e2fsprogs
 .endif
 GNU_CONFIGURE=	yes
 GNU_CONFIGURE_MANPREFIX=	${PREFIX}/share
+BROKEN_sbrk=	libsbrk gets linked dynamically in the post-build static relink
 
 CONFIGURE_ARGS?=--disable-fsck \
 		--disable-e2initrd-helper \
