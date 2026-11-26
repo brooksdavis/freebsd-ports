@@ -14,9 +14,11 @@ ONLY_FOR_ARCHS=	amd64
 LIB_DEPENDS=	libepoll-shim.so:devel/libepoll-shim
 RUN_DEPENDS=	libepoll-shim-i386>=0:devel/libepoll-shim@i386
 
-USES=	ruby
+USES=	ruby sbrk:broken
 USE_GITHUB=	yes
 GH_ACCOUNT=	shkhln
+
+BROKEN_sbrk=	Wraps both brk and sbrk
 
 PORTSCOUT=	ignore:1
 
